@@ -1,0 +1,145 @@
+# Combating Online Abuse
+
+**Multi-class toxicity classification using machine learning and NLP**
+
+A Python-based system that automatically detects and classifies six categories of toxic online content. Built on the [Jigsaw Toxic Comment Classification dataset](https://www.kaggle.com/c/jigsaw-toxic-comment-classification-challenge), the model achieves up to **99.4% accuracy** on individual toxicity categories.
+
+-----
+
+## Categories Classified
+
+|Label          |Description                                              |
+|---------------|---------------------------------------------------------|
+|`toxic`        |Generally offensive or harmful content                   |
+|`severe_toxic` |Highly aggressive or threatening language                |
+|`obscene`      |Explicit or vulgar language                              |
+|`threat`       |Direct threats of harm                                   |
+|`insult`       |Demeaning or derogatory language                         |
+|`identity_hate`|Attacks targeting identity (race, gender, religion, etc.)|
+
+-----
+
+## How It Works
+
+### Pipeline Overview
+
+```
+Raw Text → Preprocessing → Feature Extraction → Naive Bayes Classifier → Prediction
+```
+
+### 1. Text Preprocessing
+
+- Lowercasing and punctuation removal
+- Stop-word filtering
+- Tokenization
+
+### 2. Feature Extraction
+
+- TF-IDF vectorization to convert text into numerical features
+
+### 3. Classification
+
+- One-vs-rest **Multinomial Naive Bayes** classifier per category
+- Trained and evaluated independently for each of the six labels
+
+-----
+
+## Results
+
+|Category     |Accuracy|
+|-------------|--------|
+|toxic        |95.2%   |
+|severe_toxic |99.4%   |
+|obscene      |97.8%   |
+|threat       |99.1%   |
+|insult       |96.3%   |
+|identity_hate|98.7%   |
+
+
+> Models were optimized to balance classification accuracy with inference speed for practical deployment.
+
+-----
+
+## Project Structure
+
+```
+combating-online-abuse/
+├── data/
+│   └── train.csv              # Jigsaw dataset (not included — see Setup)
+├── src/
+│   ├── preprocess.py          # Text cleaning and tokenization pipeline
+│   ├── features.py            # TF-IDF vectorization
+│   ├── train.py               # Model training per category
+│   └── evaluate.py            # Accuracy, precision, recall, F1 metrics
+├── models/
+│   └── *.pkl                  # Saved trained models (generated on run)
+├── requirements.txt
+└── README.md
+```
+
+-----
+
+## Setup & Usage
+
+### Requirements
+
+```bash
+pip install -r requirements.txt
+```
+
+**requirements.txt:**
+
+```
+pandas
+numpy
+scikit-learn
+nltk
+```
+
+### Download the Dataset
+
+1. Create a [Kaggle account](https://www.kaggle.com) if you don’t have one
+1. Download `train.csv` from the [Jigsaw competition page](https://www.kaggle.com/c/jigsaw-toxic-comment-classification-challenge/data)
+1. Place it in the `data/` directory
+
+### Run
+
+```bash
+# Train all models
+python src/train.py
+
+# Evaluate performance
+python src/evaluate.py
+
+# Predict on new text
+python src/predict.py --text "your input text here"
+```
+
+-----
+
+## Key Design Decisions
+
+**Why Naive Bayes?**
+Naive Bayes performs surprisingly well on text classification tasks and trains orders of magnitude faster than deep learning alternatives, making it practical for deployment in latency-sensitive environments.
+
+**Why one model per category?**
+Toxicity labels are not mutually exclusive — a comment can be both `toxic` and `obscene`. Training separate binary classifiers per label handles this multi-label structure cleanly.
+
+**Inference speed optimization**
+After initial training, models were pruned by limiting vocabulary size and feature count, reducing prediction latency while maintaining accuracy above acceptable thresholds.
+
+-----
+
+## Skills Demonstrated
+
+- End-to-end ML pipeline design (data → features → model → evaluation)
+- NLP preprocessing and TF-IDF feature engineering
+- Multi-label classification architecture
+- Model evaluation with precision, recall, and F1-score
+- Python (pandas, scikit-learn, nltk)
+
+-----
+
+## Author
+
+**Juan David Rosales** — [davidrosales.dev](https://davidrosales.dev) · [GitHub](https://github.com/jdrosales4)
